@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Associacao Comunitaria</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="resources/script/script.js" defer></script>
+</head>
+<body>
+
+    <header>
+        <h1>Associacao Comunitaria</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#moradores">Moradores</a>
+            <a href="#solicitacoes">Solicitacoes</a>
+            <a href="#atividades">Atividades</a>
+        </nav>
+    </header>
+
+    <main id="inicio">
+        <h2>Bem-vindo ao sistema da comunidade!</h2>
+        <p>Cadastre moradores e organize as atividades.</p>
+
+        <section class="resumo">
+            <div class="card">
+                <h3>Moradores</h3>
+                <p id="totalMoradores">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Solicitacoes</h3>
+                <p id="totalSolicitacoes">0</p>
+            </div>
+
+            <div class="card">
+                <h3>Atividades</h3>
+                <p id="totalAtividades">0</p>
+            </div>
+        </section>
+
+        <section id="moradores">
+            <h2>Cadastro de Moradores</h2>
+
+            <form id="formMorador">
+                <input type="hidden" id="moradorId">
+                <input type="text" id="nome" placeholder="Nome completo" required>
+                <input type="text" id="telefone" placeholder="Telefone" required>
+                <input type="email" id="email" placeholder="Email">
+                <input type="text" id="endereco" placeholder="Endereco" required>
+                <button type="submit">Salvar Morador</button>
+            </form>
+
+            <input type="text" id="pesquisa" placeholder="Pesquisar morador">
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Nome</th>
+                        <th>Telefone</th>
+                        <th>Email</th>
+                        <th>Endereco</th>
+                        <th>Acoes</th>
+                    </tr>
+                </thead>
+                <tbody id="listaMoradores"></tbody>
+            </table>
+        </section>
+
+        <section id="solicitacoes">
+            <h2>Solicitacoes</h2>
+
+            <form id="formSolicitacao">
+                <input type="hidden" id="solicitacaoId">
+
+                <select id="moradorSolicitacao" required>
+                    <option value="">Selecione um morador</option>
+                </select>
+
+                <input type="text" id="descricao" placeholder="Descricao da solicitacao" required>
+
+                <select id="status">
+                    <option value="Pendente">Pendente</option>
+                    <option value="Em andamento">Em andamento</option>
+                    <option value="Concluida">Concluida</option>
+                </select>
+
+                <button type="submit">Salvar Solicitacao</button>
+            </form>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Morador</th>
+                        <th>Descricao</th>
+                        <th>Status</th>
+                        <th>Acoes</th>
+                    </tr>
+                </thead>
+                <tbody id="listaSolicitacoes"></tbody>
+            </table>
+        </section>
+
+        <section id="atividades">
+            <h2>Atividades da Comunidade</h2>
+
+            <form id="formAtividade">
+                <input type="hidden" id="atividadeId">
+                <input type="text" id="nomeAtividade" placeholder="Nome da atividade" required>
+                <input type="date" id="dataAtividade" required>
+                <input type="text" id="localAtividade" placeholder="Local da atividade" required>
+                <button type="submit">Salvar Atividade</button>
+     </form>
+ <table>
+<thead>
+ <tr>
+    <th>Atividade</th>
+   <th>Data</th>
+    <th>Local</th>
+    <th>Acoes</th>
+     </tr>
+   </thead>
+<tbody id="listaAtividades"></tbody>
+ </table>   </section>
+    </main>
+
+    <footer>
+        <p>Associacao Comunitaria - Cuidando da nossa comunidade</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
